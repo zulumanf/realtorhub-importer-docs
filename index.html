@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RealtorHub Importer — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the RealtorHub Importer Chrome extension." />
+<style>
+  :root {
+    color-scheme: light dark;
+    --max-width: 38rem;
+    --fg: #1a1a1a;
+    --muted: #5a5a5a;
+    --link: #1a56db;
+    --bg: #fdfdfd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e8e8e8; --muted: #a0a0a0; --link: #7aa8ff; --bg: #1a1a1a; }
+  }
+  html { background: var(--bg); }
+  body {
+    color: var(--fg);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    max-width: var(--max-width);
+    margin: 3rem auto 5rem;
+    padding: 0 1.25rem;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.05rem; margin-top: 2rem; }
+  p, li { color: var(--fg); }
+  small, .updated { color: var(--muted); }
+  a { color: var(--link); }
+  code {
+    background: rgba(127,127,127,.12);
+    padding: .1em .35em;
+    border-radius: .25em;
+    font-size: .9em;
+  }
+  ul { padding-left: 1.25rem; }
+  ul li + li { margin-top: .25rem; }
+</style>
+</head>
+<body>
+
+<h1>RealtorHub Importer — Privacy Policy</h1>
+<p class="updated"><small>Last updated: 2026-05-28</small></p>
+
+<p>This is the privacy policy for the <strong>RealtorHub Importer</strong>
+Chrome extension (Manifest V3), referenced by the Chrome Web Store
+listing. It describes exactly what data the extension processes, what is
+stored, and what is transmitted.</p>
+
+<h2>What we collect</h2>
+<p>RealtorHub Importer does <strong>not</strong> collect, sell, or share
+personal data. The extension processes real-estate listing data from
+supported sites (Zillow, Redfin, Realtor.com, StreetEasy, Compass)
+locally in your browser, only when you click the extension icon on a
+listing page.</p>
+
+<h2>What is stored</h2>
+<p>The following are stored locally in your browser via
+<code>chrome.storage.local</code> and <code>chrome.storage.session</code>,
+and are never transmitted anywhere except to the RealtorHub server you
+configure:</p>
+<ul>
+  <li>Your RealtorHub instance URL</li>
+  <li>Your RealtorHub Personal Access Token</li>
+  <li>Your default listing-visibility preference</li>
+  <li>A list of your most recent imports (up to 20)</li>
+  <li>A short, redacted ring buffer of recent extension events used by
+    the in-product "Copy debug info" button (max 50 entries,
+    browser-session only — wiped when the browser closes)</li>
+</ul>
+<p>The Personal Access Token is automatically redacted from any debug log
+the extension writes.</p>
+
+<h2>What is transmitted</h2>
+<p>When you click "Save to RealtorHub," the listing data shown in the
+popup is sent to the RealtorHub URL <strong>you configured</strong>,
+over HTTPS, authenticated with your Personal Access Token.</p>
+<ul>
+  <li>The extension refuses any non-https hub URL (with one exception: a
+    loopback / localhost address, used for local self-hosting, where no
+    data leaves your machine).</li>
+  <li>An <code>Idempotency-Key</code> HTTP header is sent on every save
+    so a retried save (e.g. after a network blip) cannot create a
+    duplicate listing on the server.</li>
+  <li>No data is sent to the extension's developers or to any third
+    party.</li>
+  <li>The extension makes no other network requests.</li>
+</ul>
+
+<h2>Third parties</h2>
+<p>None. There is no analytics, advertising, or tracking code in this
+extension, and no third-party SDK is bundled.</p>
+
+<h2>Permissions</h2>
+<p>The extension requests these Chrome permissions:</p>
+<ul>
+  <li><code>storage</code> — to keep your settings + recent-imports list
+    locally in the browser, as listed above.</li>
+  <li><code>activeTab</code> — to read the listing on the tab you are
+    currently viewing, <strong>only at the moment you click the
+    extension icon</strong>. There is no background page-reading.</li>
+  <li>Host permissions on these specific listing sites and subdomains,
+    so the extension can read a listing page only on the sites it
+    actually supports:
+    <ul>
+      <li><code>https://www.zillow.com/*</code>, <code>https://m.zillow.com/*</code></li>
+      <li><code>https://www.redfin.com/*</code></li>
+      <li><code>https://www.realtor.com/*</code></li>
+      <li><code>https://streeteasy.com/*</code>, <code>https://www.streeteasy.com/*</code></li>
+      <li><code>https://www.compass.com/*</code></li>
+    </ul>
+  </li>
+</ul>
+<p>The extension does <strong>not</strong> request
+<code>&lt;all_urls&gt;</code>, <code>chrome.cookies</code>, or
+browser-history access.</p>
+
+<h2>Data deletion</h2>
+<ul>
+  <li>The Options page <strong>Disconnect</strong> button clears your
+    Personal Access Token and your locally-kept Recent Imports list. The
+    records you previously saved on your RealtorHub server are
+    untouched.</li>
+  <li>The Options page <strong>Reset extension</strong> button wipes all
+    locally stored data and reloads the extension.</li>
+  <li>Removing the extension from Chrome deletes all locally stored
+    data.</li>
+</ul>
+
+<h2>Changes to this policy</h2>
+<p>If we materially change what data is stored or how it is processed,
+we will update the "Last updated" date above and note the change in the
+extension's release notes. There is no mechanism for the extension to
+update this policy silently — you have to install a new version of the
+extension to receive any change.</p>
+
+<h2>Contact</h2>
+<p>Questions: <strong>zulumanf@gmail.com</strong></p>
+<p>Source code:
+  <a href="https://github.com/zulumanf/realtorhub-importer">github.com/zulumanf/realtorhub-importer</a>
+</p>
+
+</body>
+</html>
