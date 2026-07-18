@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>RealtorHub Importer — Privacy Policy</title>
-<meta name="description" content="Privacy policy for the RealtorHub Importer Chrome extension." />
+<title>Parva Importer — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Parva Importer Chrome extension." />
 <style>
   :root {
     color-scheme: light dark;
@@ -42,16 +42,16 @@
 </head>
 <body>
 
-<h1>RealtorHub Importer — Privacy Policy</h1>
-<p class="updated"><small>Last updated: 2026-05-28</small></p>
+<h1>Parva Importer — Privacy Policy</h1>
+<p class="updated"><small>Last updated: 2026-07-18</small></p>
 
-<p>This is the privacy policy for the <strong>RealtorHub Importer</strong>
+<p>This is the privacy policy for the <strong>Parva Importer</strong>
 Chrome extension (Manifest V3), referenced by the Chrome Web Store
 listing. It describes exactly what data the extension processes, what is
 stored, and what is transmitted.</p>
 
 <h2>What we collect</h2>
-<p>RealtorHub Importer does <strong>not</strong> collect, sell, or share
+<p>Parva Importer does <strong>not</strong> collect, sell, or share
 personal data. The extension processes real-estate listing data from
 supported sites (Zillow, Redfin, Realtor.com, StreetEasy, Compass)
 locally in your browser, only when you click the extension icon on a
@@ -60,13 +60,17 @@ listing page.</p>
 <h2>What is stored</h2>
 <p>The following are stored locally in your browser via
 <code>chrome.storage.local</code> and <code>chrome.storage.session</code>,
-and are never transmitted anywhere except to the RealtorHub server you
+and are never transmitted anywhere except to the Parva server you
 configure:</p>
 <ul>
-  <li>Your RealtorHub instance URL</li>
-  <li>Your RealtorHub Personal Access Token</li>
+  <li>Your Parva instance URL</li>
+  <li>Your Parva Personal Access Token</li>
   <li>Your default listing-visibility preference</li>
   <li>A list of your most recent imports (up to 20)</li>
+  <li>The pending multi-import queue: listings you chose to import that
+    are waiting to upload (each row is deleted or reduced to a small
+    status record once its import finishes; the queue can also be
+    cleared from the panel at any time)</li>
   <li>A short, redacted ring buffer of recent extension events used by
     the in-product "Copy debug info" button (max 50 entries,
     browser-session only — wiped when the browser closes)</li>
@@ -75,9 +79,10 @@ configure:</p>
 the extension writes.</p>
 
 <h2>What is transmitted</h2>
-<p>When you click "Save to RealtorHub," the listing data shown in the
-popup is sent to the RealtorHub URL <strong>you configured</strong>,
-over HTTPS, authenticated with your Personal Access Token.</p>
+<p>When you click "Save to Parva," the listing data shown in the side
+panel is sent to your Parva instance (app.parva.io, or the URL
+<strong>you configure</strong>), over HTTPS, authenticated with your
+Personal Access Token.</p>
 <ul>
   <li>The extension refuses any non-https hub URL (with one exception: a
     loopback / localhost address, used for local self-hosting, where no
@@ -97,11 +102,18 @@ extension, and no third-party SDK is bundled.</p>
 <h2>Permissions</h2>
 <p>The extension requests these Chrome permissions:</p>
 <ul>
-  <li><code>storage</code> — to keep your settings + recent-imports list
-    locally in the browser, as listed above.</li>
+  <li><code>storage</code> — to keep your settings, recent-imports list,
+    and pending import queue locally in the browser, as listed above.</li>
   <li><code>activeTab</code> — to read the listing on the tab you are
     currently viewing, <strong>only at the moment you click the
     extension icon</strong>. There is no background page-reading.</li>
+  <li><code>sidePanel</code> — the extension's UI is a browser side
+    panel, so the review-and-save form can stay open while you browse
+    listings.</li>
+  <li><code>alarms</code> — to resume a pending import queue after
+    Chrome suspends the extension's background worker. The alarm exists
+    only while imports you started are still pending; it is never used
+    to poll, track, or read pages.</li>
   <li>Host permissions on these specific listing sites and subdomains,
     so the extension can read a listing page only on the sites it
     actually supports:
@@ -122,7 +134,7 @@ browser-history access.</p>
 <ul>
   <li>The Options page <strong>Disconnect</strong> button clears your
     Personal Access Token and your locally-kept Recent Imports list. The
-    records you previously saved on your RealtorHub server are
+    records you previously saved on your Parva account are
     untouched.</li>
   <li>The Options page <strong>Reset extension</strong> button wipes all
     locally stored data and reloads the extension.</li>
@@ -139,8 +151,8 @@ extension to receive any change.</p>
 
 <h2>Contact</h2>
 <p>Questions: <strong>zulumanf@gmail.com</strong></p>
-<p>Source code:
-  <a href="https://github.com/zulumanf/realtorhub-importer">github.com/zulumanf/realtorhub-importer</a>
+<p>Website:
+  <a href="https://www.parva.io">www.parva.io</a>
 </p>
 
 </body>
